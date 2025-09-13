@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --purple: 173, 130, 207;
+  --purple-light: 205, 180, 219;
+  --pink: 255, 202, 212;
+  --blue: 162, 210, 255;
+  --green: 196, 244, 199;
+  --red: 216, 75, 75;
+  --yellow: 247, 236, 48;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-purple: rgb(var(--purple));
+  --color-purple-light: rgb(var(--purple-light));
+  --color-pink: rgb(var(--pink));
+  --color-blue: rgb(var(--blue));
+  --color-green: rgb(var(--green));
+  --color-red: rgb(var(--red));
+  --color-accent: #584464;
+  --color-yellow: rgb(var(--yellow));
+  --color-gray1: #333;
+  --color-gray2: #222;
+
+  --size-blob-circle: 80%;
+
+  --font-poppins: var(--font-poppins);
+
+  --screen-lg: 1140px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ----- Animations ----- */
+
+@keyframes moveInCircle {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes moveVerticle {
+  0% {
+    transform: translateY(-50%);
+  }
+  50% {
+    transform: translateY(50%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+@keyframes moveHorizontal {
+  0% {
+    transform: translateX(-50%) translateY(-10%);
+  }
+  50% {
+    transform: translateX(50%) translateY(10%);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-10%);
   }
 }
 
+/* ------ default styling ----- */
+
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  @apply max-w-[100vw] min-h-screen relative text-gray2;
+}
+
+/* ----- utility classes ----- */
+
+@layer utilities {
+  .line {
+    @apply w-full h-0.5 rounded-full bg-white;
+  }
+  .primary-gradient {
+    background: #cdb4db;
+    background: linear-gradient(
+      22deg,
+      rgba(var(--purple), 1) 0%,
+      rgba(var(--pink), 1) 50%,
+      rgba(var(--blue), 1) 100%
+    );
+    @apply bg-no-repeat;
+  }
+  .text-extra-larg {
+    @apply text-4xl md:text-[7rem] lg:text-[9rem] font-bold;
+  }
+  .text-larg {
+    @apply text-xl md:text-5xl lg:text-7xl capitalize;
+  }
+}
+
+/* ----- body backgound gradient ----- */
+
+.gradient-bg {
+  @apply max-w-screen w-full min-h-screen overflow-hidden fixed top-0 left-0 -z-20;
+}
+
+.gradients-cont {
+  @apply w-full h-full;
+}
+
+.g {
+  @apply absolute size-blob-circle opacity-100 mix-blend-color;
+}
+
+.g1 {
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--purple), 0.8) 0%,
+      rgba(var(--purple), 0) 50%
+    )
+    no-repeat;
+  top: calc(50% - var(--size-blob-circle) / 2);
+  left: calc(50% - var(--size-blob-circle) / 2);
+  animation: moveVertical 30s ease-in infinite;
+  @apply origin-center;
+}
+
+.g2 {
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--green), 0.8) 0%,
+      rgba(var(--green), 0) 50%
+    )
+    no-repeat;
+  top: calc(50% - var(--size-blob-circle) / 2);
+  left: calc(50% - var(--size-blob-circle) / 2);
+  transform-origin: calc(50% - 400px);
+  animation: moveInCircle 20s reverse infinite;
+}
+
+.g3 {
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--red), 0.8) 0%,
+      rgba(var(--red), 0) 50%
+    )
+    no-repeat;
+  top: calc(50% - var(--size-blob-circle) / 2 +200px);
+  left: calc(50% - var(--size-blob-circle) / 2 - 500px);
+  transform-origin: calc(50% + 400px);
+  animation: moveInCircle 30s linear infinite;
+}
+.g4 {
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--blue), 0.8) 0%,
+      rgba(var(--blue), 0) 50%
+    )
+    no-repeat;
+  top: calc(50% - var(--size-blob-circle) / 2);
+  left: calc(50% - var(--size-blob-circle) / 2);
+  transform-origin: calc(50% - 200px);
+  animation: moveHorizontal 30s ease infinite;
+}
+.g5 {
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--pink), 0.8) 0,
+      rgba(var(--pink), 0) 50%
+    )
+    no-repeat;
+
+  width: calc(var(--size-blob-circle) * 2);
+  height: calc(var(--size-blob-circle) * 2);
+  top: calc(50% - var(--size-blob-circle));
+  left: calc(50% - var(--size-blob-circle));
+
+  transform-origin: calc(50% - 800px) calc(50% + 200px);
+  animation: moveInCircle 20s ease infinite;
+}
+
+.interactive {
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--yellow)) 0,
+      rgba(var(--red)) 30%,
+      rgba(var(--yellow), 0) 50%
+    )
+    no-repeat;
+  @apply fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 size-[22rem] 
+    pointer-events-none opacity-60 mix-blend-color rounded-full hidden;
+
+  filter: blur(20px); /* <-- smoky blur */
+  transition: background 0.2s ease-out;
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive {
+    @apply block;
+  }
 }
