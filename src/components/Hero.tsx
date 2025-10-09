@@ -2,10 +2,11 @@
 
 import { motion } from "motion/react";
 import AnimatedText from "./AnimatedText";
+import AnimatedButton from "./AnimatedButton";
 
 export default function Hero() {
   return (
-    <section className="w-full md:h-[calc(100vh-100px)] my-30 md:my-0 max-h-screen flex gap-15 justify-center items-center">
+    <section className="w-full md:h-[calc(100vh-88px)] my-30 md:my-0 max-h-screen flex gap-15 flex-col justify-center items-center">
       <motion.div
         initial="hidden"
         animate="show"
@@ -26,15 +27,23 @@ export default function Hero() {
         }}
         className="relative w-fit text-center border-t-2 border-b-2 border-gray2 h-fit overflow-clip"
       >
-        <h1 className="text-extra-larg uppercase whitespace-nowrap pt-5 lg:pt-0">
-          <AnimatedText text="Zainab Azeem" />
-        </h1>
+        <div className="py-5 lg:py-10">
+          <h1 className="text-extra-larg uppercase whitespace-nowrap">
+            <AnimatedText text="Zainab Azeem" />
+          </h1>
 
-        <p className="text-larg text-gray2 pb-0 lg:pb-10 pb-5">
-          <AnimatedText text="frontend developer" />
-        </p>
+          <p className="text-larg text-gray2 pt-2">
+            <AnimatedText text="frontend developer" />
+          </p>
+        </div>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, delay: 2.2 }}
+      >
+        <AnimatedButton text="view my projects" />
       </motion.div>
     </section>
   );
 }
-

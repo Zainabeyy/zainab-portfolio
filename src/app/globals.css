@@ -26,7 +26,7 @@
 
   --font-poppins: var(--font-poppins);
 
-  --screen-lg: 1140px;
+  --breakpoint-xs: 484px;
 }
 
 /* ----- Animations ----- */
@@ -69,7 +69,7 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  @apply max-w-[100vw] min-h-screen relative text-gray2;
+  @apply max-w-[100vw] min-h-screen relative text-gray2 text-lg;
 }
 
 /* ----- utility classes ----- */
@@ -89,10 +89,13 @@ body {
     @apply bg-no-repeat;
   }
   .text-extra-larg {
-    @apply text-4xl md:text-[7rem] lg:text-[9rem] font-bold;
+    @apply text-4xl xs:text-6xl sm:text-[5rem] md:text-[6.35rem] lg:text-[8.4rem] font-bold;
   }
   .text-larg {
-    @apply text-xl md:text-5xl lg:text-7xl capitalize;
+    @apply text-xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-7xl uppercase;
+  }
+  .contBorder{
+    @apply border-[1px] border-white;
   }
 }
 
@@ -188,8 +191,7 @@ body {
   @apply fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 size-[22rem] 
     pointer-events-none opacity-60 mix-blend-color rounded-full hidden;
 
-  filter: blur(20px); /* <-- smoky blur */
-  transition: background 0.2s ease-out;
+  filter: blur(20px);
 }
 
 

@@ -3,6 +3,7 @@
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import AnimatedButton from "./AnimatedButton";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -12,7 +13,7 @@ export default function Navbar() {
     <header className="py-4 sm:py-6 px-6 md:px-28 relative text-gray2 text-sm sm:text-lg backdrop-blur-md bg-white/40">
       <nav className="flex items-center justify-between">
         {/* Brand */}
-        <div className="w-fit group flex flex-col items-center overflow-hidden hover:rotate-3 transition-all duration-300">
+        <div className="w-fit group flex flex-col items-center overflow-hidden">
           <h1 className="uppercase font-extrabold text-accent group-hover:text-[19px] transition-all duration-300 ease-in">
             Zainab_eyy
           </h1>
@@ -68,15 +69,7 @@ export default function Navbar() {
         </ul>
 
         {/* Contact button */}
-        <div className="hidden sm:inline-flex group relative rounded-2xl py-1 px-6 border-2 border-black overflow-hidden">
-          <Link
-            href="#contact"
-            className="transition-all duration-500 group-hover:text-white font-medium"
-          >
-            Contact
-          </Link>
-          <div className="w-[100%] h-[300%] rotate-45 -top-10 -left-1 -z-[5] group-hover:translate-y-0 -translate-y-1/2 translate-x-4/5 group-hover:translate-x-0 absolute bg-black transition-all duration-500" />
-        </div>
+        <AnimatedButton text="contact" />
       </nav>
     </header>
   );
