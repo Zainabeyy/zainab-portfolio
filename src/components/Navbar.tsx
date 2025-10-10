@@ -10,7 +10,7 @@ export default function Navbar() {
   const navEl = ["about", "skills", "projects"];
 
   return (
-    <header className="py-4 sm:py-6 px-6 md:px-28 relative text-gray2 text-sm sm:text-lg backdrop-blur-md bg-white/40">
+    <header className="py-4 sm:py-6 px-6 md:px-28 w-screen text-gray2 text-sm sm:text-lg backdrop-blur-md bg-white/30 fixed top-0 left-0 z-[999]">
       <nav className="flex items-center justify-between">
         {/* Brand */}
         <div className="w-fit group flex flex-col items-center overflow-hidden">
