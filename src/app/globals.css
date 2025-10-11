@@ -95,7 +95,18 @@ body {
     @apply text-xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-7xl uppercase;
   }
   .contBorder{
-    @apply border-[1px] border-neutral-600;
+    @apply border-[1px] border-neutral-200;
+  }
+  .maskP{
+    @apply w-full h-full flex items-center justify-center cursor-default;
+  }
+  .mask{
+    mask-image: url('/mask.svg');
+    mask-repeat: no-repeat;
+    mask-size: 40px;
+    background: #222;
+    position: absolute;
+    @apply top-0 left-0 text-white;
   }
 }
 

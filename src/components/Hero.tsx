@@ -6,7 +6,7 @@ import AnimatedButton from "./AnimatedButton";
 
 export default function Hero() {
   return (
-    <section className="w-full md:h-[calc(100vh-88px)] my-30 md:my-0 max-h-screen flex gap-15 flex-col justify-center items-center">
+    <section className="w-full my-30 md:my-0 h-screen flex gap-15 flex-col justify-center items-center">
       <motion.div
         initial="hidden"
         animate="show"
