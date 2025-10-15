@@ -83,8 +83,7 @@ body {
     background: linear-gradient(
       22deg,
       rgba(var(--purple), 1) 0%,
-      rgba(var(--pink), 1) 50%,
-      rgba(var(--blue), 1) 100%
+      rgba(var(--pink), 1) 50%
     );
     @apply bg-no-repeat;
   }
@@ -99,14 +98,6 @@ body {
   }
   .maskP{
     @apply w-full h-full flex items-center justify-center cursor-default;
-  }
-  .mask{
-    mask-image: url('/mask.svg');
-    mask-repeat: no-repeat;
-    mask-size: 40px;
-    background: #222;
-    position: absolute;
-    @apply top-0 left-0 text-white;
   }
 }
 

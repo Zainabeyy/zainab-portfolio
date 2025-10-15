@@ -3,11 +3,12 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useTransform } from "motion/react";
+import { skillType } from "@/type";
 
 export default function Skill({
   tech,
 }: {
-  tech: { title: string; img: string };
+  tech: skillType;
 }) {
   const [isHover, setIsHover] = React.useState(false);
   const x = useMotionValue(0);
